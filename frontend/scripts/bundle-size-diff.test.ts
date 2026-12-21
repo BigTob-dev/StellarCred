@@ -94,7 +94,17 @@ describe("bundle-size-diff (#1100)", () => {
       },
     );
 
-    const stats = measureNextBuild(nextDir);
+    const stats = measureNextBuild(nextDir) as unknown as {
+      schemaVersion: number;
+      routes: Record<string, { gzip: number }>;
+      assets: {
+        vendorChunks: { count: number };
+        appChunks: { count: number };
+        sharedChunks: { count: number };
+        totalCss: { count: number };
+      };
+      analyzerReports: string[];
+    };
 
     expect(stats.schemaVersion).toBe(1);
     expect(Object.keys(stats.routes).sort()).toEqual(["/", "/verify"]);
